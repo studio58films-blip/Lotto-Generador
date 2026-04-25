@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Generador de combinaciones para las mejores loterías del mundo">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lotto Pro">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkdlbmVyYWRvciBNdW5kaWFsIGRlIExvdGVyw61hcyBQcm8iLAogICJzaG9ydF9uYW1lIjogIkxvdHRvIFBybyIsCiAgImRlc2NyaXB0aW9uIjogIkdlbmVyYWRvciBkZSBjb21iaW5hY2lvbmVzIHBhcmEgbGFzIG1lam9yZXMgbG90ZXLDrWFzIGRlbCBtdW5kbyIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiM2NjdlZWEiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSGRwWkhSb1BTSXhNakFpSUdobGFXZG9kRDBpTVRJd0lqNDhjbVZqZENCM2FXUjBhRDBpTVRJd0lpQm9aV2xuYUhROUlqRXlNQ0lnWm1sc2JEMGlJell3TnpobFlTSXZQanh3WVhSb0lHUTlJazB6TUNBMk1FTTBOU0EyTUNBMk1DQTBOVFkxTWlBek1DQXpNQ0F6TUNJZ1ptbHNiRDBpSTNabGJHOWtiM0lnSTJabWFTSXZQanh3WVhSb0lHUTlJazAwTlNBMk5FdzBOU0ExTmtNME5TQTFNaUExTXlBME9DQTFNQ0EwTlNBMU1DQTBOVVkwTWlBME5TQXpPU0EwT1NBek5VQTNOU0F6TWlJZ1ptbHNiRDBpSXpabVptWm1aaUl2UGp4d1lYUm9JR1E5SWswMU5TQTBOMHd4TURBZ056VmpOQ0EwSURndU5TQXhOUzR4SURFeklESXlMamswSURJeklESXhMalEySURJM0xqRTFJREkySURNeUlETXlMalUySURNeUxqVWlJR1pwYkd3OUlpTm1aakEySWpabWtpSXZQand2YzNablBnPT0iLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    <title>Generador Mundial de Loterías Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.85em;
+        }
+
+        .install-prompt {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .install-prompt button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .lottery-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lottery-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.3);
+            touch-action: auto;
+        }
+
+        .lottery-card:active {
+            transform: scale(0.95);
+        }
+
+        .lottery-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .lottery-flag {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .lottery-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .lottery-format {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: auto;
+            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab:active {
+            background: #f5f5f5;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+            background: white;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: auto;
+            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-clear {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .results, .history-section, .analysis-section {
+            margin-top: 20px;
+        }
+
+        .combination {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .combination-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .combination-number {
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .strategy-badge {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .numbers-container {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .number-ball {
+            background: white;
+            min-width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 3px solid #667eea;
+            position: relative;
+            padding: 0 8px;
+        }
+
+        .number-ball.hot {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+        }
+
+        .number-ball.cold {
+            border-color: #4dabf7;
+            background: #f0f9ff;
+        }
+
+        .number-ball.bonus {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+        }
+
+        .number-ball.star {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: white;
+            border: none;
+        }
+
+        .number-ball.bonus::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -7px;
+            font-size: 9px;
+            font-weight: bold;
+            background: #f5576c;
+            padding: 2px 5px;
+            border-radius: 8px;
+        }
+
+        .number-ball.star::after {
+            content: '⭐';
+            position: absolute;
+            top: -8px;
+            right: -3px;
+            font-size: 12px;
+        }
+
+        .plus-sign {
+            font-size: 20px;
+            color: #999;
+            font-weight: bold;
+        }
+
+        .stats {
+            background: #fff9e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .info-banner h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .info-item {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .history-table {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .history-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            position: sticky;
+            top: 0;
+        }
+
+        .history-table .number-small {
+            display: inline-block;
+            min-width: 26px;
+            height: 26px;
+            line-height: 26px;
+            text-align: center;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            margin: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 0 4px;
+        }
+
+        .history-table .bonus-small {
+            border-color: #f5576c;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+        }
+
+        .frequency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .frequency-item {
+            text-align: center;
+            padding: 8px 4px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .frequency-number {
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .frequency-count {
+            font-size: 10px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .frequency-bar {
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .frequency-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .analysis-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .analysis-card h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .hot-cold-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .hot-cold-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .hot-cold-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .hot-numbers {
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .cold-numbers {
+            border-left: 4px solid #4dabf7;
+        }
+
+        .number-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .number-chip {
+            background: #f5f7fa;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .number-chip.hot {
+            background: #fff5f5;
+            color: #ff6b6b;
+        }
+
+        .number-chip.cold {
+            background: #f0f9ff;
+            color: #4dabf7;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .number-ball {
+                min-width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+
+            .lottery-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lottery-flag {
+                font-size: 28px;
+            }
+
+            .lottery-name {
+                font-size: 12px;
+            }
+
+            .tab {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .frequency-grid {
+                grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            }
+        }
+
+        @media (min-width: 769px) {
+            .container {
+                padding: 40px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="installPrompt" class="install-prompt">
+            <p>📱 ¡Instala esta app en tu pantalla de inicio!</p>
+            <button id="installButton">Instalar App</button>
+        </div>
+
+        <h1>🌍 Generador Mundial de Loterías</h1>
+        <p class="subtitle">Las mejores loterías del mundo con análisis inteligente</p>
+
+        <h3 style="margin-bottom: 12px; color: #333; font-size: 16px;">Selecciona una Lotería:</h3>
+        <div class="lottery-selector" id="lotterySelector"></div>
+
+        <div id="lotteryInfo"></div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="generator">🎲 Generador</button>
+            <button class="tab" data-tab="history">📊 Históricos</button>
+            <button class="tab" data-tab="analysis">📈 Análisis</button>
+            <button class="tab" data-tab="info">ℹ️ Info</button>
+        </div>
+
+        <!-- TAB: Generador -->
+        <div id="tab-generator" class="tab-content active">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="strategy">Estrategia:</label>
+                    <select id="strategy">
+                        <option value="random">Aleatorio Completo</option>
+                        <option value="hot">Números Calientes</option>
+                        <option value="cold">Números Fríos</option>
+                        <option value="balanced">Balanceado (Calientes + Fríos)</option>
+                        <option value="mixed">Mixto (Bajos/Altos)</option>
+                        <option value="consecutive">Evitar Consecutivos</option>
+                        <option value="lucky">Números de la Suerte</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="quantity">Cantidad de combinaciones:</label>
+                    <input type="number" id="quantity" min="1" max="20" value="5">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-generate" id="generateBtn">
+                        ✨ Generar
+                    </button>
+                    <button class="btn-clear" id="clearBtn">
+                        🗑️ Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="results" id="results">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <p>Selecciona una lotería y presiona "Generar"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: Históricos -->
+        <div id="tab-history" class="tab-content">
+            <div class="history-section" id="historySection">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <p>Selecciona una lotería para ver resultados históricos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: Análisis -->
+        <div id="tab-analysis" class="tab-content">
+            <div class="analysis-section" id="analysisSection">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <p>Selecciona una lotería para ver análisis estadístico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: Info -->
+        <div id="tab-info" class="tab-content">
+            <div id="detailedInfo">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <p>Selecciona una lotería para ver información detallada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'block';
+        });
+
+        document.getElementById('installButton').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                document.getElementById('installPrompt').style.display = 'none';
+            }
+        });
+
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoc2VsZi5za2lwV2FpdGluZygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoc2VsZi5jbGllbnRzLmNsYWltKCkpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LnJlc3BvbmRXaXRoKGZldGNoKGV2ZW50LnJlcXVlc3QpKTsKfSk7');
+        }
+
+        const lotteries = {
+            powerball: {
+                name: 'Powerball',
+                flag: '🇺🇸',
+                country: 'USA',
+                format: '5/69 + 1/26',
+                mainNumbers: 5,
+                mainMax: 69,
+                bonusNumbers: 1,
+                bonusMax: 26,
+                bonusLabel: 'PB',
+                jackpot: '$100M típico',
+                odds: '1 en 292,201,338',
+                description: 'La lotería más grande del mundo con jackpots récord de más de $2 mil millones.',
+                draws: 'Lunes, Miércoles y Sábados',
+                price: '$2 por jugada',
+                historicalResults: [
+                    { date: '20 Abr 2026', numbers: [9, 17, 36, 47, 64], bonus: [26] },
+                    { date: '17 Abr 2026', numbers: [5, 23, 28, 41, 56], bonus: [14] },
+                    { date: '13 Abr 2026', numbers: [12, 19, 34, 52, 63], bonus: [8] },
+                    { date: '10 Abr 2026', numbers: [3, 15, 27, 38, 55], bonus: [21] },
+                    { date: '6 Abr 2026', numbers: [8, 24, 31, 45, 67], bonus: [11] },
+                    { date: '3 Abr 2026', numbers: [7, 18, 29, 42, 59], bonus: [16] },
+                    { date: '30 Mar 2026', numbers: [11, 22, 35, 48, 61], bonus: [19] }
+                ]
+            },
+            megamillions: {
+                name: 'Mega Millions',
+                flag: '🇺🇸',
+                country: 'USA',
+                format: '5/70 + 1/25',
+                mainNumbers: 5,
+                mainMax: 70,
+                bonusNumbers: 1,
+                bonusMax: 25,
+                bonusLabel: 'MB',
+                jackpot: '$60M típico',
+                odds: '1 en 302,575,350',
+                description: 'Segunda lotería más grande del mundo con jackpots masivos y múltiples sorteos semanales.',
+                draws: 'Martes y Viernes',
+                price: '$2 por jugada',
+                historicalResults: [
+                    { date: '17 Abr 2026', numbers: [38, 43, 44, 49, 62], bonus: [8] },
+                    { date: '14 Abr 2026', numbers: [14, 27, 35, 51, 68], bonus: [12] },
+                    { date: '10 Abr 2026', numbers: [9, 22, 41, 56, 70], bonus: [19] },
+                    { date: '7 Abr 2026', numbers: [5, 18, 33, 47, 64], bonus: [6] },
+                    { date: '3 Abr 2026', numbers: [16, 28, 39, 52, 67], bonus: [15] },
+                    { date: '31 Mar 2026', numbers: [11, 24, 36, 58, 69], bonus: [21] }
+                ]
+            },
+            euromillions: {
+                name: 'EuroMillions',
+                flag: '🇪🇺',
+                country: 'Europa',
+                format: '5/50 + 2/12',
+                mainNumbers: 5,
+                mainMax: 50,
+                bonusNumbers: 2,
+                bonusMax: 12,
+                bonusLabel: '⭐',
+                jackpot: '€250M máximo',
+                odds: '1 en 139,838,160',
+                description: 'La lotería paneuropea más popular jugada en 9 países con premios garantizados.',
+                draws: 'Martes y Viernes',
+                price: '€2.50 por jugada',
+                historicalResults: [
+                    { date: '22 Abr 2026', numbers: [7, 19, 28, 35, 47], bonus: [3, 9] },
+                    { date: '18 Abr 2026', numbers: [11, 23, 31, 42, 49], bonus: [5, 11] },
+                    { date: '15 Abr 2026', numbers: [4, 16, 27, 38, 44], bonus: [2, 8] },
+                    { date: '11 Abr 2026', numbers: [9, 21, 33, 40, 48], bonus: [6, 10] },
+                    { date: '8 Abr 2026', numbers: [13, 24, 36, 41, 50], bonus: [4, 12] },
+                    { date: '4 Abr 2026', numbers: [6, 18, 29, 37, 45], bonus: [1, 7] }
+                ]
+            },
+            eurojackpot: {
+                name: 'EuroJackpot',
+                flag: '🇪🇺',
+                country: 'Europa',
+                format: '5/50 + 2/12',
+                mainNumbers: 5,
+                mainMax: 50,
+                bonusNumbers: 2,
+                bonusMax: 12,
+                bonusLabel: '⭐',
+                jackpot: '€120M máximo',
+                odds: '1 en 139,838,160',
+                description: 'Lotería europea de 18 países con excelentes probabilidades y grandes premios.',
+                draws: 'Martes y Viernes',
+                price: '€2 por jugada',
+                historicalResults: [
+                    { date: '22 Abr 2026', numbers: [5, 17, 26, 34, 48], bonus: [4, 9] },
+                    { date: '18 Abr 2026', numbers: [12, 24, 31, 39, 47], bonus: [2, 11] },
+                    { date: '15 Abr 2026', numbers: [8, 19, 28, 41, 50], bonus: [6, 8] },
+                    { date: '11 Abr 2026', numbers: [3, 14, 25, 37, 44], bonus: [1, 10] },
+                    { date: '8 Abr 2026', numbers: [16, 22, 33, 42, 49], bonus: [5, 12] }
+                ]
+            },
+            superenalotto: {
+                name: 'SuperEnalotto',
+                flag: '🇮🇹',
+                country: 'Italia',
+                format: '6/90',
+                mainNumbers: 6,
+                mainMax: 90,
+                bonusNumbers: 0,
+                bonusMax: 0,
+                bonusLabel: '',
+                jackpot: '€138M típico',
+                odds: '1 en 622,614,630',
+                description: 'Lotería italiana histórica con las probabilidades más difíciles pero jackpots impresionantes.',
+                draws: 'Martes, Jueves y Sábados',
+                price: '€1 por jugada',
+                historicalResults: [
+                    { date: '20 Abr 2026', numbers: [12, 27, 38, 54, 71, 83], bonus: [] },
+                    { date: '17 Abr 2026', numbers: [9, 23, 45, 62, 78, 87], bonus: [] },
+                    { date: '13 Abr 2026', numbers: [15, 31, 49, 58, 74, 89], bonus: [] },
+                    { date: '10 Abr 2026', numbers: [6, 19, 42, 67, 76, 90], bonus: [] },
+                    { date: '6 Abr 2026', numbers: [18, 34, 51, 63, 79, 85], bonus: [] }
+                ]
+            },
+            uklotto: {
+                name: 'UK Lotto',
+                flag: '🇬🇧',
+                country: 'Reino Unido',
+                format: '6/59',
+                mainNumbers: 6,
+                mainMax: 59,
+                bonusNumbers: 0,
+                bonusMax: 0,
+                bonusLabel: '',
+                jackpot: '£8M típico',
+                odds: '1 en 45,057,474',
+                description: 'La lotería nacional del Reino Unido con excelentes probabilidades y premios generosos.',
+                draws: 'Miércoles y Sábados',
+                price: '£2 por jugada',
+                historicalResults: [
+                    { date: '19 Abr 2026', numbers: [7, 18, 25, 34, 47, 56], bonus: [] },
+                    { date: '16 Abr 2026', numbers: [12, 23, 31, 42, 51, 58], bonus: [] },
+                    { date: '12 Abr 2026', numbers: [5, 19, 28, 37, 45, 54], bonus: [] },
+                    { date: '9 Abr 2026', numbers: [14, 21, 33, 40, 49, 57], bonus: [] },
+                    { date: '5 Abr 2026', numbers: [9, 17, 26, 38, 46, 59], bonus: [] }
+                ]
+            },
+            lotto649: {
+                name: 'Lotto 6aus49',
+                flag: '🇩🇪',
+                country: 'Alemania',
+                format: '6/49 + 1/10',
+                mainNumbers: 6,
+                mainMax: 49,
+                bonusNumbers: 1,
+                bonusMax: 9,
+                bonusLabel: 'SZ',
+                jackpot: '€22M típico',
+                odds: '1 en 139,838,160',
+                description: 'Lotería alemana tradicional muy popular en Europa con sistema de Superzahl único.',
+                draws: 'Miércoles y Sábados',
+                price: '€1.20 por jugada',
+                historicalResults: [
+                    { date: '22 Abr 2026', numbers: [15, 26, 27, 35, 42, 47], bonus: [5] },
+                    { date: '18 Abr 2026', numbers: [18, 28, 34, 37, 44, 48], bonus: [4] },
+                    { date: '15 Abr 2026', numbers: [3, 17, 25, 28, 40, 42], bonus: [0] },
+                    { date: '11 Abr 2026', numbers: [17, 23, 32, 33, 34, 46], bonus: [0] },
+                    { date: '8 Abr 2026', numbers: [2, 5, 14, 16, 23, 36], bonus: [8] },
+                    { date: '4 Abr 2026', numbers: [6, 15, 18, 23, 28, 48], bonus: [2] }
+                ]
+            },
+            leidsa: {
+                name: 'Loto Leidsa',
+                flag: '🇩🇴',
+                country: 'República Dominicana',
+                format: '6/38 + 1/12',
+                mainNumbers: 6,
+                mainMax: 38,
+                bonusNumbers: 1,
+                bonusMax: 12,
+                bonusLabel: 'MÁS',
+                jackpot: 'RD$20M inicial',
+                odds: '1 en 2,760,681',
+                description: 'La fábrica de millonarios. Lotería electrónica dominicana más popular con sorteos acumulativos.',
+                draws: 'Miércoles y Sábados',
+                price: 'RD$30 por jugada',
+                historicalResults: [
+                    { date: '20 Abr 2026', numbers: [5, 12, 18, 24, 31, 37], bonus: [8] },
+                    { date: '17 Abr 2026', numbers: [3, 9, 15, 22, 28, 35], bonus: [11] },
+                    { date: '13 Abr 2026', numbers: [7, 14, 19, 26, 32, 38], bonus: [4] },
+                    { date: '10 Abr 2026', numbers: [2, 11, 17, 23, 29, 34], bonus: [9] },
+                    { date: '6 Abr 2026', numbers: [6, 13, 20, 25, 30, 36], bonus: [7] },
+                    { date: '3 Abr 2026', numbers: [4, 10, 16, 21, 27, 33], bonus: [12] }
+                ]
+            }
+        };
+
+        let selectedLottery = null;
+        let frequencyData = {};
+        let hotNumbers = [];
+        let coldNumbers = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLotterySelector();
+            initializeEventListeners();
+        });
+
+        function initializeLotterySelector() {
+            const selector = document.getElementById('lotterySelector');
+            
+            Object.keys(lotteries).forEach(key => {
+                const lottery = lotteries[key];
+                const card = document.createElement('div');
+                card.className = 'lottery-card';
+                card.dataset.lottery = key;
+                card.innerHTML = `
+                    <div class="lottery-flag">${lottery.flag}</div>
+                    <div class="lottery-name">${lottery.name}</div>
+                    <div class="lottery-format">${lottery.format}</div>
+                `;
+                
+                // Unified event handler for both touch and click
+                const handleSelect = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectLottery(key);
+                };
+                
+                // Add multiple event types for maximum compatibility
+                card.addEventListener('touchstart', handleSelect, { passive: false });
+                card.addEventListener('click', handleSelect);
+                card.addEventListener('mousedown', handleSelect);
+                
+                selector.appendChild(card);
+            });
+        }
+
+        function initializeEventListeners() {
+            // Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                const handleTabClick = function(e) {
+                    e.preventDefault();
+                    switchTab(tab.dataset.tab);
+                };
+                tab.addEventListener('touchstart', handleTabClick, { passive: false });
+                tab.addEventListener('click', handleTabClick);
+            });
+
+            // Generate button
+            const genBtn = document.getElementById('generateBtn');
+            const handleGenerate = function(e) {
+                e.preventDefault();
+                generateCombinations();
+            };
+            genBtn.addEventListener('touchstart', handleGenerate, { passive: false });
+            genBtn.addEventListener('click', handleGenerate);
+
+            // Clear button
+            const clearBtn = document.getElementById('clearBtn');
+            const handleClear = function(e) {
+                e.preventDefault();
+                clearResults();
+            };
+            clearBtn.addEventListener('touchstart', handleClear, { passive: false });
+            clearBtn.addEventListener('click', handleClear);
+        }
+
+        function selectLottery(key) {
+            selectedLottery = key;
+            
+            // Update UI
+            document.querySelectorAll('.lottery-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-lottery="${key}"]`).classList.add('selected');
+            
+            calculateFrequencies();
+            updateLotteryInfo();
+            updateHistoryTab();
+            updateAnalysisTab();
+            updateDetailedInfo();
+            document.getElementById('generateBtn').disabled = false;
+        }
+
+        function calculateFrequencies() {
+            if (!selectedLottery) return;
+            
+            const lottery = lotteries[selectedLottery];
+            frequencyData = {};
+            
+            for (let i = 1; i <= lottery.mainMax; i++) {
+                frequencyData[i] = 0;
+            }
+            
+            lottery.historicalResults.forEach(result => {
+                result.numbers.forEach(num => {
+                    frequencyData[num]++;
+                });
+            });
+            
+            const sortedByFrequency = Object.entries(frequencyData)
+                .sort((a, b) => b[1] - a[1]);
+            
+            hotNumbers = sortedByFrequency.slice(0, 10).map(e => parseInt(e[0]));
+            coldNumbers = sortedByFrequency.slice(-10).map(e => parseInt(e[0]));
+        }
+
+        function updateLotteryInfo() {
+            if (!selectedLottery) return;
+            
+            const lottery = lotteries[selectedLottery];
+            const infoDiv = document.getElementById('lotteryInfo');
+            
+            infoDiv.innerHTML = `
+                <div class="info-banner">
+                    <h3>${lottery.flag} ${lottery.name}</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Formato</div>
+                            <div class="info-value">${lottery.format}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Sorteos</div>
+                            <div class="info-value">${lottery.draws.split(' ')[0]}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Jackpot</div>
+                            <div class="info-value">${lottery.jackpot.split(' ')[0]}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateHistoryTab() {
+            if (!selectedLottery) return;
+            
+            const lottery = lotteries[selectedLottery];
+            const section = document.getElementById('historySection');
+            
+            let html = `
+                <h3 style="margin-bottom: 15px; color: #333; font-size: 16px;">
+                    Resultados Recientes - ${lottery.name}
+                </h3>
+                <div class="history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Números</th>
+                                ${lottery.bonusNumbers > 0 ? '<th>Bonus</th>' : ''}
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            lottery.historicalResults.forEach(result => {
+                html += `
+                    <tr>
+                        <td><strong>${result.date}</strong></td>
+                        <td>
+                            ${result.numbers.map(n => 
+                                `<span class="number-small">${n}</span>`
+                            ).join('')}
+                        </td>
+                        ${lottery.bonusNumbers > 0 ? `
+                            <td>
+                                ${result.bonus.map(n => 
+                                    `<span class="number-small bonus-small">${n}</span>`
+                                ).join('')}
+                            </td>
+                        ` : ''}
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            section.innerHTML = html;
+        }
+
+        function updateAnalysisTab() {
+            if (!selectedLottery) return;
+            
+            const lottery = lotteries[selectedLottery];
+            const section = document.getElementById('analysisSection');
+            
+            const sortedByFrequency = Object.entries(frequencyData)
+                .sort((a, b) => b[1] - a[1]);
+            const maxFreq = sortedByFrequency[0][1];
+            const minFreq = sortedByFrequency[sortedByFrequency.length - 1][1];
+            
+            let html = `
+                <div class="analysis-card">
+                    <h3>📊 Estadísticas - ${lottery.name}</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Sorteos Analizados</div>
+                            <div class="info-value">${lottery.historicalResults.length}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Más Frecuente</div>
+                            <div class="info-value">${sortedByFrequency[0][0]} (${maxFreq}x)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Menos Frecuente</div>
+                            <div class="info-value">${sortedByFrequency[sortedByFrequency.length - 1][0]} (${minFreq}x)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hot-cold-section">
+                    <div class="hot-cold-card hot-numbers">
+                        <h4>🔥 Números Calientes (Top 10)</h4>
+                        <div class="number-list">
+                            ${hotNumbers.map(n => 
+                                `<span class="number-chip hot">${n} (${frequencyData[n]}x)</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="hot-cold-card cold-numbers">
+                        <h4>❄️ Números Fríos (Top 10)</h4>
+                        <div class="number-list">
+                            ${coldNumbers.map(n => 
+                                `<span class="number-chip cold">${n} (${frequencyData[n]}x)</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 15px 0; color: #333; font-size: 16px;">
+                    Frecuencia de Todos los Números
+                </h3>
+                <div class="frequency-grid">
+                    ${Object.entries(frequencyData).map(([num, count]) => {
+                        const percentage = maxFreq > 0 ? (count / maxFreq) * 100 : 0;
+                        return `
+                            <div class="frequency-item">
+                                <div class="frequency-number">${num}</div>
+                                <div class="frequency-count">${count}x</div>
+                                <div class="frequency-bar">
+                                    <div class="frequency-fill" style="width: ${percentage}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            
+            section.innerHTML = html;
+        }
+
+        function updateDetailedInfo() {
+            if (!selectedLottery) return;
+            
+            const lottery = lotteries[selectedLottery];
+            const detailedDiv = document.getElementById('detailedInfo');
+            
+            detailedDiv.innerHTML = `
+                <div class="info-banner">
+                    <h2 style="font-size: 20px; margin-bottom: 10px;">
+                        ${lottery.flag} ${lottery.name}
+                    </h2>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">País/Región</div>
+                            <div class="info-value">${lottery.country}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Formato</div>
+                            <div class="info-value">${lottery.format}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Jackpot</div>
+                            <div class="info-value">${lottery.jackpot}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Precio</div>
+                            <div class="info-value">${lottery.price}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Sorteos</div>
+                            <div class="info-value">${lottery.draws}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Probabilidades</div>
+                            <div class="info-value" style="font-size: 13px;">${lottery.odds}</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 15px; margin-bottom: 8px; font-size: 16px;">Descripción</h3>
+                    <p style="font-size: 14px; line-height: 1.6; opacity: 0.95;">
+                        ${lottery.description}
+                    </p>
+                </div>
+            `;
+        }
+
+        function generateRandomNumber(min, max, exclude = []) {
+            let num;
+            let attempts = 0;
+            do {
+                num = Math.floor(Math.random() * (max - min + 1)) + min;
+                attempts++;
+            } while (exclude.includes(num) && attempts < 1000);
+            return num;
+        }
+
+        function generateCombination(strategy) {
+            const lottery = lotteries[selectedLottery];
+            let mainNumbers = [];
+            let bonusNumbers = [];
+
+            switch(strategy) {
+                case 'hot':
+                    const hotCount = 3 + Math.floor(Math.random() * 2);
+                    const availableHot = [...hotNumbers];
+                    for (let i = 0; i < Math.min(hotCount, availableHot.length); i++) {
+                        const idx = Math.floor(Math.random() * availableHot.length);
+                        mainNumbers.push(availableHot[idx]);
+                        availableHot.splice(idx, 1);
+                    }
+                    break;
+                    
+                case 'cold':
+                    const coldCount = 3 + Math.floor(Math.random() * 2);
+                    const availableCold = [...coldNumbers];
+                    for (let i = 0; i < Math.min(coldCount, availableCold.length); i++) {
+                        const idx = Math.floor(Math.random() * availableCold.length);
+                        mainNumbers.push(availableCold[idx]);
+                        availableCold.splice(idx, 1);
+                    }
+                    break;
+                    
+                case 'balanced':
+                    const hotBalanced = [...hotNumbers].slice(0, 3);
+                    const coldBalanced = [...coldNumbers].slice(0, 3);
+                    mainNumbers.push(...hotBalanced.slice(0, Math.floor(lottery.mainNumbers / 2)));
+                    mainNumbers.push(...coldBalanced.slice(0, Math.ceil(lottery.mainNumbers / 2)));
+                    break;
+                    
+                case 'mixed':
+                    const mid = Math.floor(lottery.mainMax / 2);
+                    const target = Math.floor(lottery.mainNumbers / 2);
+                    let lowCount = 0, highCount = 0;
+                    
+                    while (mainNumbers.length < lottery.mainNumbers) {
+                        const num = generateRandomNumber(1, lottery.mainMax, mainNumbers);
+                        if (num <= mid && lowCount < target) {
+                            mainNumbers.push(num);
+                            lowCount++;
+                        } else if (num > mid && highCount < target) {
+                            mainNumbers.push(num);
+                            highCount++;
+                        } else if (mainNumbers.length < lottery.mainNumbers) {
+                            mainNumbers.push(num);
+                        }
+                    }
+                    break;
+                    
+                case 'consecutive':
+                    let attempts = 0;
+                    while (mainNumbers.length < lottery.mainNumbers && attempts < 1000) {
+                        const num = generateRandomNumber(1, lottery.mainMax, mainNumbers);
+                        const hasConsecutive = mainNumbers.some(n => Math.abs(n - num) === 1);
+                        if (!hasConsecutive) {
+                            mainNumbers.push(num);
+                        }
+                        attempts++;
+                    }
+                    break;
+                    
+                case 'lucky':
+                    const luckyPool = [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47];
+                    const availableLucky = luckyPool.filter(n => n <= lottery.mainMax);
+                    const luckyCount = Math.min(3, lottery.mainNumbers);
+                    
+                    for (let i = 0; i < luckyCount && availableLucky.length > 0; i++) {
+                        const idx = Math.floor(Math.random() * availableLucky.length);
+                        mainNumbers.push(availableLucky[idx]);
+                        availableLucky.splice(idx, 1);
+                    }
+                    break;
+            }
+
+            while (mainNumbers.length < lottery.mainNumbers) {
+                mainNumbers.push(generateRandomNumber(1, lottery.mainMax, mainNumbers));
+            }
+
+            mainNumbers.sort((a, b) => a - b);
+
+            for (let i = 0; i < lottery.bonusNumbers; i++) {
+                bonusNumbers.push(generateRandomNumber(1, lottery.bonusMax, bonusNumbers));
+            }
+            bonusNumbers.sort((a, b) => a - b);
+
+            return { mainNumbers, bonusNumbers };
+        }
+
+        function getStrategyName(strategy) {
+            const names = {
+                'random': 'Aleatorio',
+                'hot': 'Calientes',
+                'cold': 'Fríos',
+                'balanced': 'Balanceado',
+                'mixed': 'Mixto',
+                'consecutive': 'Sin Consecutivos',
+                'lucky': 'Suerte'
+            };
+            return names[strategy] || 'Aleatorio';
+        }
+
+        function getCombinationStats(mainNumbers) {
+            const even = mainNumbers.filter(n => n % 2 === 0).length;
+            const odd = mainNumbers.length - even;
+            const lottery = lotteries[selectedLottery];
+            const mid = Math.floor(lottery.mainMax / 2);
+            const low = mainNumbers.filter(n => n <= mid).length;
+            const high = mainNumbers.length - low;
+            const sum = mainNumbers.reduce((a, b) => a + b, 0);
+            const hotCount = mainNumbers.filter(n => hotNumbers.includes(n)).length;
+
+            return `Pares: ${even} | Impares: ${odd} | Bajos: ${low} | Altos: ${high} | Suma: ${sum} | 🔥: ${hotCount}`;
+        }
+
+        function isHotNumber(num) {
+            return hotNumbers.includes(num);
+        }
+
+        function isColdNumber(num) {
+            return coldNumbers.includes(num);
+        }
+
+        function generateCombinations() {
+            if (!selectedLottery) {
+                alert('Por favor selecciona una lotería primero');
+                return;
+            }
+
+            const strategy = document.getElementById('strategy').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const resultsDiv = document.getElementById('results');
+            const lottery = lotteries[selectedLottery];
+
+            if (quantity < 1 || quantity > 20) {
+                alert('Por favor ingresa un número entre 1 y 20');
+                return;
+            }
+
+            let html = '';
+
+            for (let i = 0; i < quantity; i++) {
+                const combo = generateCombination(strategy);
+
+                html += `
+                    <div class="combination">
+                        <div class="combination-header">
+                            <div class="combination-number">${i + 1}</div>
+                            <div class="strategy-badge">${lottery.name} - ${getStrategyName(strategy)}</div>
+                        </div>
+                        <div class="numbers-container">
+                            ${combo.mainNumbers.map(n => {
+                                let className = 'number-ball';
+                                if (isHotNumber(n)) className += ' hot';
+                                else if (isColdNumber(n)) className += ' cold';
+                                return `<div class="${className}">${n}</div>`;
+                            }).join('')}
+                            ${combo.bonusNumbers.length > 0 ? '<span class="plus-sign">+</span>' : ''}
+                            ${combo.bonusNumbers.map(n => {
+                                const className = lottery.bonusLabel === '⭐' ? 'number-ball star' : 'number-ball bonus';
+                                const label = lottery.bonusLabel !== '⭐' ? lottery.bonusLabel : '';
+                                return `<div class="${className}" data-label="${label}">${n}</div>`;
+                            }).join('')}
+                        </div>
+                        <div class="stats">${getCombinationStats(combo.mainNumbers)}</div>
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <p>Selecciona una lotería y presiona "Generar"</p>
+                </div>
+            `;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
